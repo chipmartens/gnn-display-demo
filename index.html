@@ -34,12 +34,12 @@
     <div class="bar">
       <p class="summary" id="summary"></p>
       <div class="seg" role="group" aria-label="Show slides as">
-        <button type="button" data-mode="cards" aria-pressed="true">Cards</button>
-        <button type="button" data-mode="list" aria-pressed="false">List</button>
+        <button type="button" data-mode="list" aria-pressed="true">List</button>
+        <button type="button" data-mode="cards" aria-pressed="false">Cards</button>
       </div>
     </div>
-    <ol class="grid" id="grid"></ol>
-    <div class="tablewrap" id="listwrap" hidden>
+    <ol class="grid" id="grid" hidden></ol>
+    <div class="tablewrap" id="listwrap">
       <table class="list">
         <thead><tr><th>Order</th><th>Slide</th><th>Advertiser</th><th>Runs</th><th>Secs</th><th>Status</th><th><span class="sr">Actions</span></th></tr></thead>
         <tbody id="listbody"></tbody>

@@ -1,5 +1,5 @@
 // Admin: slides (cards + list), schedule, clients with co-op proof of advertising, settings.
-let slides = [], advertisers = [], plays = {}, store = {}, defaultSeconds = 10, editing = null, mode = "cards";
+let slides = [], advertisers = [], plays = {}, store = {}, defaultSeconds = 10, editing = null, mode = "list";
 const $ = (id) => document.getElementById(id);
 const esc = GNN.esc;
 const api = async (url, body) => {
@@ -114,7 +114,7 @@ document.addEventListener("click", (e) => {
   const m = e.target.closest("[data-mode]");
   if (m) { mode = m.dataset.mode; try { localStorage.setItem("gnn-mode", mode); } catch (_) {} drawSlides(); }
 });
-try { mode = localStorage.getItem("gnn-mode") || "cards"; } catch (_) {}
+try { mode = localStorage.getItem("gnn-mode") || "list"; } catch (_) {}
 
 // ---------- editor
 function fieldHTML(f, s) {

@@ -117,7 +117,7 @@
 .slide .hero { top: 40px; }
 .slide .copy { top: 80px; bottom: 200px; }
 /* products: big, standing on one baseline with a soft contact shadow */
-.slide .cut { top: 30px; height: 700px; width: 880px; transform: translateX(-50%); object-position: center bottom;
+.slide .cut { top: 30px; height: 700px; width: 760px; transform: translateX(-50%); object-position: center bottom;
   filter: drop-shadow(0 18px 22px rgba(20,26,10,0.22)); }
 .slide .floor { display: block; left: 22%; right: 22%; bottom: 150px; height: 34px; background: rgba(20,26,10,0.32); filter: blur(18px); z-index: 1; }
 /* one logo position on every template */
