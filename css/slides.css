@@ -1,0 +1,139 @@
+/* Good + Natural slide templates. Stage is 1920x1080; colours and type from the brand guide. */
+@import url("https://fonts.googleapis.com/css2?family=Karla:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,500&display=swap");
+
+:root {
+  --forest: #273116; --moss: #3E4827; --cream: #F5F5E8; --lime: #BBBF62;
+  --serif: "Source Serif 4", Georgia, serif; --sans: "Karla", Helvetica, Arial, sans-serif;
+}
+.stage { width: 1920px; height: 1080px; transform-origin: 0 0; position: relative; overflow: hidden; }
+.slide { position: absolute; inset: 0; font-family: var(--sans); color: var(--forest); background: var(--cream); overflow: hidden; }
+.slide h1 { font-family: var(--serif); font-weight: 500; margin: 0; line-height: 1.04; letter-spacing: -0.01em; text-wrap: balance; }
+.slide p { margin: 0; text-wrap: pretty; }
+.slide .photo { background-size: cover; background-position: center; }
+.slide .badge, .slide .kicker, .slide .dept {
+  font-family: var(--sans); font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; font-size: 30px;
+}
+.slide .badge { display: inline-block; align-self: flex-start; background: var(--lime); color: var(--forest); padding: 12px 24px; border-radius: 999px; }
+.slide .desc { font-size: 44px; line-height: 1.3; max-width: 26ch; hyphens: none; }
+.slide .sub { font-family: var(--serif); font-size: 44px; line-height: 1.2; }
+
+/* footer: one place, every slide */
+.slide footer {
+  position: absolute; left: 96px; right: 96px; bottom: 56px; height: 64px;
+  display: flex; align-items: center; justify-content: space-between; z-index: 3;
+}
+.slide footer img { height: 64px; }
+.slide footer span { font-family: var(--serif); font-size: 38px; font-style: italic; }
+
+/* sponsor block */
+.slide .sponsor { display: flex; align-items: center; gap: 20px; }
+.slide .sponsor img { height: 64px; max-width: 360px; object-fit: contain; background: #fff; padding: 14px 22px; border-radius: 14px; }
+.slide .wordmark { font-family: var(--serif); font-size: 44px; font-weight: 500; }
+
+/* ---------- shared hero circle (all templates) ---------- */
+.slide .hero { position: absolute; top: 70px; width: 900px; height: 900px; }
+.slide .hero.left { left: 80px; }
+.slide .hero.right { left: 960px; }
+.slide .disc { position: absolute; left: 50px; top: 40px; width: 800px; height: 800px; border-radius: 50%; box-sizing: border-box;
+  background: var(--plinth); display: flex; align-items: center; justify-content: center; text-align: center; }
+.slide .disc.photo { background-size: cover; background-position: center; box-shadow: 0 40px 80px rgba(20,26,10,0.25); }
+.slide .cut { position: absolute; left: 50%; top: 450px; transform: translate(-50%, -50%); width: 880px; height: 780px; object-fit: contain; object-position: center;
+  filter: drop-shadow(0 10px 12px rgba(39,49,22,0.2)); z-index: 2; }
+.slide .floor { display: none; position: absolute; left: 26%; right: 26%; bottom: 104px; height: 36px; border-radius: 50%; background: rgba(20,26,10,0.3); filter: blur(22px); }
+.slide .mark { height: 380px; }
+.slide .copy { position: absolute; top: 100px; bottom: 160px; display: flex; flex-direction: column; justify-content: center; gap: 26px; }
+.slide .hero.right ~ .copy, .slide .copy:has(+ .hero.right) { left: 96px; width: 820px; }
+
+/* PRODUCT: department ground, plinth left */
+.t-product { background: var(--dept); color: var(--ink); --plinth: rgba(255,255,255,0.32); }
+.t-product.d-home { --plinth: rgba(245,245,232,0.1); }
+.t-product .disc.fill { background: var(--forest); padding: 120px; }
+.t-product .copy { left: 1060px; right: 96px; }
+.t-product .dept { opacity: 0.8; }
+.t-product .badge { background: var(--forest); color: var(--cream); }
+.t-product.d-home .badge { background: var(--lime); color: var(--forest); }
+.t-product h1 { font-size: 92px; }
+.t-product footer { left: 1060px; }
+.slide .brandname span, .slide .brandname .wordmark { font-family: var(--serif); font-size: 104px; line-height: 1.05; color: var(--cream); font-weight: 500; }
+.slide .brandname .logo { max-width: 520px; max-height: 260px; object-fit: contain; }
+.slide .price { display: flex; align-items: baseline; gap: 24px; flex-wrap: wrap; margin-top: 6px; }
+.slide .from { font-family: var(--serif); font-size: 44px; font-style: italic; }
+.slide .now { font-family: var(--serif); font-size: 140px; line-height: 1; font-weight: 500; }
+.slide .now .cur { font-size: 0.5em; vertical-align: 0.75em; margin-right: 4px; }
+.slide .now .cents { font-size: 0.45em; vertical-align: 1em; }
+.slide .was { font-size: 34px; text-decoration: line-through; opacity: 0.75; }
+.slide .unit { font-size: 32px; opacity: 0.85; width: 100%; }
+
+/* SALE: forest ground, the offer as a seal on the department colour */
+.t-sale { background: var(--forest); color: var(--cream); --plinth: var(--dept); }
+.t-sale.d-none { --plinth: var(--lime); }
+.t-sale h1 { font-size: 150px; color: var(--cream); }
+.t-sale .sub { color: var(--lime); font-size: 56px; }
+.t-sale .desc { color: var(--cream); opacity: 0.9; }
+.t-sale .seal { display: flex; flex-direction: column; align-items: center; color: var(--ink); line-height: 0.85; }
+.t-sale.d-none .seal { color: var(--forest); }
+.t-sale .seal b { font-family: var(--serif); font-weight: 500; font-size: 300px; letter-spacing: -0.03em; }
+.t-sale .seal span { font-weight: 600; text-transform: uppercase; letter-spacing: 0.2em; font-size: 64px; margin-top: 36px; }
+.slide .disc.fill:has(> .mark) { background: var(--forest); border: 10px solid var(--lime); }
+.slide .disc.fill > .mark { height: 320px; }
+
+/* EVENT: moss ground, the date is the hero */
+.t-event { background: var(--moss); color: var(--cream); --plinth: rgba(245,245,232,0.08); }
+.t-event h1 { font-size: 104px; color: var(--cream); }
+.t-event .meta { display: flex; flex-direction: column; gap: 8px; font-size: 40px; }
+.t-event .meta span:first-child { font-weight: 600; color: var(--lime); }
+.t-event .desc { color: var(--cream); opacity: 0.92; }
+.t-event .sponsor .kicker { color: var(--lime); }
+.t-event .disc.fill { background: var(--cream); }
+.t-event .bigdate { display: flex; flex-direction: column; align-items: center; color: var(--forest); }
+.t-event .bigdate b { font-family: var(--serif); font-weight: 500; font-size: 380px; line-height: 0.85; letter-spacing: -0.03em; }
+.t-event .bigdate span { font-weight: 600; text-transform: uppercase; letter-spacing: 0.24em; font-size: 72px; margin-top: 20px; }
+.t-event .datebadge { position: absolute; left: 990px; top: 96px; width: 280px; height: 280px; border-radius: 50%; background: var(--lime); color: var(--forest);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 3; box-shadow: 0 20px 40px rgba(20,26,10,0.3); }
+.t-event .datebadge b { font-family: var(--serif); font-weight: 500; font-size: 130px; line-height: 0.85; }
+.t-event .datebadge span { font-weight: 600; text-transform: uppercase; letter-spacing: 0.2em; font-size: 34px; margin-top: 10px; }
+
+/* BRAND: department ground, the company on a white plinth */
+.t-brand { background: var(--dept); color: var(--ink); --plinth: var(--cream); }
+.t-brand h1 { font-size: 96px; }
+.t-brand .disc.fill { box-shadow: 0 40px 80px rgba(39,49,22,0.14); padding: 110px; }
+.t-brand .brandname .wordmark { color: var(--forest); font-size: 120px; }
+.t-brand .logoplate { position: absolute; left: 1000px; bottom: 170px; width: 300px; height: 300px; border-radius: 50%; background: #fff; z-index: 3;
+  display: flex; align-items: center; justify-content: center; padding: 50px; box-sizing: border-box; box-shadow: 0 20px 40px rgba(39,49,22,0.2); }
+.t-brand .logoplate .wordmark { font-size: 52px; color: var(--forest); text-align: center; line-height: 1.05; }
+.t-brand .logoplate .logo { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+/* MESSAGE: forest ground, the store's own photo in the circle */
+.t-message { background: var(--forest); color: var(--cream); --plinth: var(--moss); }
+.t-message h1 { font-size: 116px; color: var(--cream); }
+.t-message .sub { color: var(--lime); }
+.t-message .desc { color: var(--cream); }
+
+@media (prefers-reduced-motion: reduce) { .stage .slide { transition: none !important; } }
+.slide .badge { white-space: nowrap; }
+
+/* ---------- polish pass (impeccable critique, 2026-11-27) ---------- */
+/* hero and copy share one centre line (y 480) with even 80px top/bottom margins */
+.slide .hero { top: 40px; }
+.slide .copy { top: 80px; bottom: 200px; }
+/* products: big, standing on one baseline with a soft contact shadow */
+.slide .cut { top: 30px; height: 700px; width: 880px; transform: translateX(-50%); object-position: center bottom;
+  filter: drop-shadow(0 18px 22px rgba(20,26,10,0.22)); }
+.slide .floor { display: block; left: 22%; right: 22%; bottom: 150px; height: 34px; background: rgba(20,26,10,0.32); filter: blur(18px); z-index: 1; }
+/* one logo position on every template */
+.t-product footer { left: 96px; }
+/* the ground colour already names the department */
+.t-product .dept { display: none; }
+/* sizes that hold at 3 to 6 m */
+.slide .badge, .slide .kicker, .slide .dept { font-size: 36px; letter-spacing: 0.12em; }
+.slide .desc { font-size: 48px; }
+.slide .unit { font-size: 40px; opacity: 1; }
+.slide .was { font-size: 44px; opacity: 0.9; }
+/* "From" sits on its own line above the price */
+.slide .price { gap: 12px 24px; }
+.slide .from { width: 100%; margin-bottom: -18px; }
+/* optical centring: cancel trailing tracking, lift cap-only numerals */
+.t-event .bigdate span, .t-sale .seal span { margin-right: -0.24em; }
+.t-event .bigdate, .t-sale .seal { margin-top: -24px; }
+/* no banded shadows on flat discs */
+.t-message .disc.photo, .t-brand .disc.fill { box-shadow: none; }

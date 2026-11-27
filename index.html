@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex"><script src="demo-api.js"></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slides · Good + Natural display</title>
+<link rel="icon" href="img/favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#273116"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="stylesheet" href="css/slides.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<header class="top">
+  <img src="img/logo-white.png" alt="Good + Natural">
+  <h1>In-store display</h1>
+  <nav class="tabs" aria-label="Views">
+    <a href="#slides" data-view="slides">Slides</a>
+    <a href="#schedule" data-view="schedule">Schedule</a>
+    <a href="#clients" data-view="clients">Clients</a>
+  </nav>
+  <a class="btn primary" href="play.html" target="_blank">&#9654; Play on the TV</a>
+  <button class="btn" id="openSettings">Settings</button>
+  <button class="btn" id="logout">Sign out</button>
+</header>
+
+<main class="admin">
+  <!-- SLIDES -->
+  <section id="view-slides" class="view">
+    <p class="demo-note">Demo: changes save in this browser only. <button class="btn small" type="button" onclick="gnnDemoReset()">Reset the demo</button></p>
+  <section class="add" aria-label="Add a slide">
+      <h2>Add a slide</h2>
+      <span id="addBtns" style="display:contents"></span>
+    </section>
+    <div class="bar">
+      <p class="summary" id="summary"></p>
+      <div class="seg" role="group" aria-label="Show slides as">
+        <button type="button" data-mode="cards" aria-pressed="true">Cards</button>
+        <button type="button" data-mode="list" aria-pressed="false">List</button>
+      </div>
+    </div>
+    <ol class="grid" id="grid"></ol>
+    <div class="tablewrap" id="listwrap" hidden>
+      <table class="list">
+        <thead><tr><th>Order</th><th>Slide</th><th>Advertiser</th><th>Runs</th><th>Secs</th><th>Status</th><th><span class="sr">Actions</span></th></tr></thead>
+        <tbody id="listbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section id="view-schedule" class="view" hidden>
+    <div class="bar">
+      <div><h2>Schedule</h2><p class="hint">Drag a bar to move it, or drag its ends to change the dates. Click a bar for exact dates. With a bar selected, the arrow keys move it a day.</p></div>
+      <div class="seg"><button type="button" id="schedPrev">&larr; Earlier</button><button type="button" id="schedToday">Today</button><button type="button" id="schedNext">Later &rarr;</button></div>
+    </div>
+    <div class="tablewrap" id="sched"></div>
+  </section>
+
+  <!-- CLIENTS -->
+  <section id="view-clients" class="view" hidden>
+    <div class="bar">
+      <div><h2>Clients</h2><p class="hint">Every advertiser, the ads they ran, and proof of advertising for co-op claims. Times shown come from the TV's play log.</p></div>
+      <button class="btn dark" type="button" id="addAdv">+ Add advertiser</button>
+    </div>
+    <div class="clients" id="clients"></div>
+  </section>
+</main>
+
+<dialog id="editor">
+  <div class="ed">
+    <form id="form" method="dialog"></form>
+    <div class="preview">
+      <strong>Preview</strong>
+      <div class="pbox" id="pbox"><div class="stage" id="pstage"></div></div>
+      <p class="hint">This is exactly how it will look on the TV.</p>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="advDialog" class="mid"><form class="settings" id="advForm"></form></dialog>
+
+<dialog id="proofDialog" class="wide"><div class="settings" id="proof"></div></dialog>
+
+<dialog id="settings" class="mid">
+  <form class="settings" id="sform">
+    <h2>Settings</h2>
+    <div class="field"><label for="defsec">Seconds per slide (unless a slide sets its own)</label>
+      <input id="defsec" type="number" min="3" max="120" inputmode="numeric"></div>
+    <h3>Store details for proofs</h3>
+    <div class="field"><label for="st_name">Store name</label><input id="st_name" autocomplete="organization"></div>
+    <div class="field"><label for="st_address">Address</label><input id="st_address" autocomplete="street-address"></div>
+    <div class="field"><label for="st_phone">Phone</label><input id="st_phone" type="tel" autocomplete="tel"></div>
+    <h3>Email for sending proofs</h3>
+    <p class="hint">Proofs send from the store's own email account. For Gmail or Microsoft 365, make an app password and use it here.</p>
+    <div class="row"><div class="field"><label for="sm_host">Mail server</label><input id="sm_host" placeholder="smtp.office365.com"></div>
+      <div class="field" style="max-width:120px"><label for="sm_port">Port</label><input id="sm_port" inputmode="numeric" placeholder="587"></div></div>
+    <div class="field"><label for="sm_user">Username</label><input id="sm_user" autocomplete="off"></div>
+    <div class="field"><label for="sm_pass">Password <span class="hint" id="sm_status"></span></label><input id="sm_pass" type="password" autocomplete="new-password" placeholder="Leave blank to keep the saved one"></div>
+    <div class="field"><label for="sm_from">Send as (email address)</label><input id="sm_from" type="email"></div>
+    <div class="foot"><button class="btn dark" type="button" id="saveSettings">Save settings</button></div>
+    <hr>
+    <h3>Change sign-in</h3>
+    <p id="pwmsg" role="alert" hidden></p>
+    <div class="field"><label for="nu">New username (leave blank to keep it)</label><input id="nu" autocomplete="username"></div>
+    <div class="field"><label for="cp">Current password</label><input id="cp" type="password" autocomplete="current-password"></div>
+    <div class="field"><label for="np">New password (8 characters or more)</label><input id="np" type="password" autocomplete="new-password"></div>
+    <div class="foot"><button class="btn" type="button" onclick="settings.close()">Close</button><button class="btn dark" type="button" id="savePw">Change password</button></div>
+  </form>
+</dialog>
+
+<script src="js/slides.js"></script>
+<script src="js/admin.js"></script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});</script>
+</body>
+</html>

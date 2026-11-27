@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex"><script src="demo-api.js"></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · Good + Natural display</title>
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="login">
+<main>
+  <img src="img/logo-forest.png" alt="Good + Natural" class="login-logo">
+  <h1>In-store display</h1>
+  <p class="hint">Demo sign-in: <b>admin</b> / <b>goodnatural</b></p>
+  <form id="f">
+    <p id="err" class="err" role="alert" hidden></p>
+    <label for="u">Username</label>
+    <input id="u" name="username" autocomplete="username" required autofocus>
+    <label for="p">Password</label>
+    <input id="p" name="password" type="password" autocomplete="current-password" required>
+    <button class="btn primary big">Sign in</button>
+  </form>
+</main>
+<script>
+document.getElementById("f").onsubmit = async (e) => {
+  e.preventDefault();
+  const err = document.getElementById("err");
+  const r = await fetch("/api/login", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username: u.value, password: p.value }) });
+  if (r.ok) return (location.href = "index.html");
+  err.textContent = (await r.json()).error || "Something went wrong. Try again.";
+  err.hidden = false; p.select();
+};
+</script>
+</body>
+</html>

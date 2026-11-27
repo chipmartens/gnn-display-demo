@@ -1,0 +1,52 @@
+[
+  {
+    "id": "adv-canprev",
+    "name": "CanPrev",
+    "contact_name": "Sample contact",
+    "contact_email": "canprev@example.com",
+    "contact_phone": "204-555-0100",
+    "coop_name": "Sample co-op rep",
+    "coop_email": "coop-canprev@example.com",
+    "coop_program": "2027 co-op program"
+  },
+  {
+    "id": "adv-naturalfactors",
+    "name": "Natural Factors",
+    "contact_name": "Sample contact",
+    "contact_email": "naturalfactors@example.com",
+    "contact_phone": "204-555-0100",
+    "coop_name": "Sample co-op rep",
+    "coop_email": "coop-naturalfactors@example.com",
+    "coop_program": "2027 co-op program"
+  },
+  {
+    "id": "adv-livingalchemy",
+    "name": "Living Alchemy",
+    "contact_name": "Sample contact",
+    "contact_email": "livingalchemy@example.com",
+    "contact_phone": "204-555-0100",
+    "coop_name": "Sample co-op rep",
+    "coop_email": "coop-livingalchemy@example.com",
+    "coop_program": "2027 co-op program"
+  },
+  {
+    "id": "adv-innotech",
+    "name": "Innotech",
+    "contact_name": "Sample contact",
+    "contact_email": "innotech@example.com",
+    "contact_phone": "204-555-0100",
+    "coop_name": "Sample co-op rep",
+    "coop_email": "coop-innotech@example.com",
+    "coop_program": "2027 co-op program"
+  },
+  {
+    "id": "adv-prairienaturals",
+    "name": "Prairie Naturals",
+    "contact_name": "Sample contact",
+    "contact_email": "prairienaturals@example.com",
+    "contact_phone": "204-555-0100",
+    "coop_name": "Sample co-op rep",
+    "coop_email": "coop-prairienaturals@example.com",
+    "coop_program": "2027 co-op program"
+  }
+]
